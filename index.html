@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#06191a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Декабрь · Азалия" />
+  <title>Зимняя сказка для Азалии · Декабрь 2026</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <script>
+    if (location.protocol !== "file:") {
+      var m = document.createElement("link");
+      m.rel = "manifest";
+      m.href = "./manifest.json";
+      document.head.appendChild(m);
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./content.js"></script>
+</head>
+<body>
+
+  <!-- Background Snowfall & Foreground 31-Effect Canvas -->
+  <canvas id="snow-canvas"></canvas>
+  <canvas id="effects-canvas"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Top Hanging Festive Fairy-Light Garland -->
+  <div class="top-garland" aria-hidden="true">
+    <svg viewBox="0 0 1200 46" preserveAspectRatio="none">
+      <path d="M0,4 Q150,36 300,6 T600,6 T900,6 T1200,4" fill="none" stroke="rgba(248,213,126,0.34)" stroke-width="1.4" />
+      <circle class="g-bulb" cx="65"   cy="16" r="4" fill="#fde68a" />
+      <circle class="g-bulb" cx="150"  cy="22" r="4.5" fill="#fb7185" />
+      <circle class="g-bulb" cx="235"  cy="16" r="4" fill="#34d399" />
+      <circle class="g-bulb" cx="370"  cy="17" r="4" fill="#fde68a" />
+      <circle class="g-bulb" cx="450"  cy="23" r="4.5" fill="#38bdf8" />
+      <circle class="g-bulb" cx="535"  cy="16" r="4" fill="#fbbf24" />
+      <circle class="g-bulb" cx="665"  cy="16" r="4" fill="#fb7185" />
+      <circle class="g-bulb" cx="750"  cy="23" r="4.5" fill="#fde68a" />
+      <circle class="g-bulb" cx="835"  cy="16" r="4" fill="#34d399" />
+      <circle class="g-bulb" cx="965"  cy="16" r="4" fill="#fbbf24" />
+      <circle class="g-bulb" cx="1050" cy="23" r="4.5" fill="#fb7185" />
+      <circle class="g-bulb" cx="1135" cy="16" r="4" fill="#fde68a" />
+    </svg>
+  </div>
+
+  <!-- Welcome Curtain (Starts Cozy Christmas Jazz seamlessly without any music player UI!) -->
+  <div class="welcome-curtain" id="welcome-curtain">
+    <div class="welcome-box">
+      <div class="welcome-star">★</div>
+      <div class="welcome-kicker">ДЕКАБРЬ · 2026</div>
+      <h1 class="welcome-title">Зимняя сказка для Азалии</h1>
+      <p class="welcome-sub">
+        Масштабная живая ёлка с небом по времени суток и режимом камина, Ёлка на живом новогоднем базаре и 4 зимние локации, 31 день с 46 отобранными уникальными кадрами без повторов, 56 живых украшений в Магазине, 9 атмосферных зимних волн («Let It Snow!», зимнее радио Мафии 2, хиты кино СССР, «Один дома», «Щелкунчик») и 14 достижений.
+      </p>
+      <button type="button" class="welcome-enter-btn" id="welcome-enter-btn">✦ Войти в декабрь ✦</button>
+      <div class="welcome-note">Включи звук: 9 зимних волн («Let It Snow!», радио Мафии 2, кино СССР, «Один дома») + треск камина</div>
+    </div>
+  </div>
+
+  <!-- Compact Winter Radio Station Popover -->
+  <div class="radio-popover" id="radio-popover" aria-label="Зимнее радио 1945–1975">
+    <div class="radio-pop-head">
+      <span>📻 Зимнее радио · 9 волн</span>
+      <span style="color:var(--teal);">авто-эфир</span>
+    </div>
+    <div class="radio-list" id="radio-list"></div>
+  </div>
+
+  <!-- Clean Top Bar (No music player widget — just Tokens, Coupons & subtle Mute Icon!) -->
+  <header class="topbar">
+    <a class="pill-btn" id="main-site-link" href="https://ggrimskiy.github.io/0805262688/site/">← История</a>
+    <div class="topbar-right">
+      <button class="token-pill" id="token-pill" type="button" title="Твои Зимние Токены — нажми, чтобы открыть Магазин">
+        <span>✦</span>
+        <span id="token-balance">30</span>
+      </button>
+      <button class="pill-btn gold-pill" id="wallet-open-btn" type="button">
+        <span>🎟 Купоны</span>
+        <span class="wallet-badge" id="wallet-badge">0</span>
+      </button>
+      <button class="melody-chip" id="melody-btn" type="button" title="Выбрать зимнюю волну (9 мелодий: Let It Snow, Мафия 2, Кино СССР)">
+        <span id="melody-icon">❄️</span>
+        <span class="mel-txt" id="melody-label">Let It Snow</span>
+        <span style="opacity:0.7;font-size:9px;">▾</span>
+      </button>
+      <button class="mute-icon-btn" id="mute-btn" type="button" title="Включить или выключить звук" aria-label="Включить или выключить звук">🔊</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="eyebrow" id="secret-trigger" title="Декабрь 2026">ДЕКАБРЬ · 2026</div>
+      <h1 class="hero-title" id="hero-title" title="Зимняя сказка">31 день для Азалии</h1>
+      <p class="hero-sub">
+        Наряжай нашу большую ёлку, открывай календарь, собирай токены в мини-играх, ищи секретные пасхалки и коллекционируй зимние награды.
+      </p>
+    </section>
+
+    <!-- 6-Tab Seamless App Navigation (Christmas Jazz never stops!) -->
+    <div class="tab-nav-wrap">
+      <nav class="tab-nav" id="tab-nav" aria-label="Разделы сайта">
+        <button type="button" class="tab-btn active" data-tab="tree"><span class="tab-ic">🎄</span><span>Ёлка</span></button>
+        <button type="button" class="tab-btn" data-tab="calendar"><span class="tab-ic">📅</span><span>Календарь</span></button>
+        <button type="button" class="tab-btn" data-tab="games"><span class="tab-ic">🎮</span><span>Игры</span></button>
+        <button type="button" class="tab-btn" data-tab="shop"><span class="tab-ic">🛍</span><span>Магазин</span></button>
+        <button type="button" class="tab-btn" data-tab="facts"><span class="tab-ic">✨</span><span>Факты</span></button>
+        <button type="button" class="tab-btn" data-tab="awards"><span class="tab-ic">🏆</span><span>Награды</span></button>
+      </nav>
+    </div>
+
+    <!-- ====================================================================
+         TAB 1: 🎄 МАСШТАБНАЯ ПАНОРАМА ЁЛКИ (FULL-WIDTH ATMOSPHERIC WORLD)
+         ==================================================================== -->
+    <section class="tab-panel active" id="tab-tree">
+      <div class="tree-panorama-wrap">
+        <div class="tree-card panorama-stage" id="tree-card">
+          <canvas id="tree-canvas"></canvas>
+
+          <div class="tree-bar-top">
+            <span class="tree-tag">🎄 Календарь: <span id="tree-count-tag">0 / 31</span> · Из магазина: <span id="tree-shop-tag">0</span></span>
+            <span class="tree-tooltip" id="tree-tooltip"></span>
+            <button type="button" class="fireplace-exit-btn" id="fireplace-exit-btn">✕ Выйти из режима камина</button>
+          </div>
+
+          <div class="tree-bar-bottom">
+            <div class="loc-switcher" id="loc-switcher" aria-label="Выбор зимней локации">
+              <button type="button" class="loc-btn active" data-loc="bazaar">🎪 Базар</button>
+              <button type="button" class="loc-btn" data-loc="dedmoroz">🎅 Дед Мороз</button>
+              <button type="button" class="loc-btn" data-loc="taiga">🌲 Тайга</button>
+              <button type="button" class="loc-btn" data-loc="village">🏡 Деревня</button>
+            </div>
+            <div class="tree-actions">
+              <button type="button" class="tree-mini-btn" id="sky-mode-btn">🌌 Небо: Авто</button>
+              <button type="button" class="tree-mini-btn" id="garland-mode-btn">✦ Гирлянда: Золото</button>
+              <button type="button" class="tree-mini-btn" id="shake-tree-btn">❄ Встряхнуть</button>
+              <button type="button" class="tree-mini-btn fire-btn hide-in-fireplace" id="fireplace-mode-btn">🔥 Камин</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Compact Sleek HUD Strip below the Panorama -->
+        <div class="tree-hud-strip">
+          <div class="hud-card">
+            <div class="hud-label" id="cd-label">До Нового 2027 года</div>
+            <div class="countdown-grid">
+              <div class="cd-box"><div class="cd-val" id="cd-d">00</div><div class="cd-unit" id="cu-d">дней</div></div>
+              <div class="cd-box"><div class="cd-val" id="cd-h">00</div><div class="cd-unit" id="cu-h">часов</div></div>
+              <div class="cd-box"><div class="cd-val" id="cd-m">00</div><div class="cd-unit" id="cu-m">минут</div></div>
+              <div class="cd-box"><div class="cd-val" id="cd-s">00</div><div class="cd-unit" id="cu-s">секунд</div></div>
+            </div>
+          </div>
+
+          <div class="hud-card">
+            <div class="hud-label">Прогресс сказки</div>
+            <div class="progress-top">
+              <div class="progress-big"><span id="opened-count">0</span> / 31</div>
+              <div class="progress-status" id="today-status">Скоро старт</div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            <div class="progress-hint" id="progress-hint">Первое окошко откроется 1 декабря</div>
+            <div class="last-ornament-pill" id="last-ornament-pill">🎄 Нажми на открытый день или купи игрушку в Магазине!</div>
+          </div>
+
+          <div class="hud-card">
+            <div class="hud-label">Ежедневный подарок</div>
+            <div style="font-size:13.5px;color:var(--cream);margin-bottom:12px;" id="daily-bonus-text">Забирай +20 ✦ каждый день на новые игрушки!</div>
+            <button type="button" class="daily-bonus-btn" style="width:100%;padding:11px;" id="daily-bonus-btn">✦ Забрать +20 ✦</button>
+            <div class="quick-nav-row" style="margin-top:12px;">
+              <button type="button" class="tree-mini-btn" data-jump="shop">🛍 Магазин →</button>
+              <button type="button" class="tree-mini-btn" data-jump="awards">🏆 Награды →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 2: 📅 КАЛЕНДАРЬ (31 ДЕНЬ)
+         ==================================================================== -->
+    <section class="tab-panel" id="tab-calendar">
+      <div class="grid-head">
+        <div>
+          <h2 class="grid-title">Волшебная шкатулка декабря</h2>
+          <p style="font-size:13.5px;color:var(--text-muted);">За каждое открытое окошко ты получаешь +15 ✦ (а в главные даты +25 ✦), свой эффект и украшение на ёлку.</p>
+        </div>
+        <div class="grid-legend">
+          <span><i class="leg-dot" style="background:#fde68a;"></i>Сегодня</span>
+          <span><i class="leg-dot" style="background:#34d399;"></i>На ёлке</span>
+          <span><i class="leg-dot" style="background:#5e827d;"></i>Ждёт даты</span>
+        </div>
+      </div>
+      <div class="calendar-grid" id="calendar-grid"></div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 3: 🎮 ЗИМНИЕ МИНИ-ИГРЫ
+         ==================================================================== -->
+    <section class="tab-panel" id="tab-games">
+      <div class="section-intro">
+        <div>
+          <h2 class="grid-title">Зимняя аркада</h2>
+          <p style="font-size:14px;color:var(--text-muted);">Играй в любую из 4 мини-игр сколько угодно раз, копи Зимние Токены ✦ и украшай ёлку в Магазине!</p>
+        </div>
+        <button type="button" class="tree-mini-btn" data-jump="shop">🛍 Потратить токены в Магазине →</button>
+      </div>
+
+      <div class="arcade-switcher" id="arcade-switcher">
+        <button type="button" class="arcade-pill active" data-game="catcher">🛷 Ловец подарков</button>
+        <button type="button" class="arcade-pill" data-game="lights">✨ Огоньки гирлянды</button>
+        <button type="button" class="arcade-pill" data-game="memory">🖼 Новогодние пары</button>
+        <button type="button" class="arcade-pill" data-game="trivia">❓ Правда или миф?</button>
+      </div>
+
+      <div class="arcade-stage" id="arcade-stage"></div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 4: 🛍 МАГАЗИН ИГРУШЕК (32 ПРЕДМЕТА!)
+         ==================================================================== -->
+    <section class="tab-panel" id="tab-shop">
+      <div class="section-intro">
+        <div>
+          <h2 class="grid-title">Бутик ёлочных украшений</h2>
+          <p style="font-size:14px;color:var(--text-muted);">56 живых анимированных украшений (включая ретро-игрушки СССР, часы «Без пяти 12», два фото-шара ♥, 7 макушек и 11 спутников) — всё оживает на ёлке!</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="tree-mini-btn" data-jump="games">🎮 Заработать ещё ✦</button>
+          <button type="button" class="tree-mini-btn active" data-jump="tree">🎄 Посмотреть на ёлке →</button>
+        </div>
+      </div>
+
+      <div class="shop-filters" id="shop-filters">
+        <button type="button" class="tree-mini-btn active" data-shopcat="all">Все (56)</button>
+        <button type="button" class="tree-mini-btn" data-shopcat="ornament">🎁 Игрушки на ветки (38)</button>
+        <button type="button" class="tree-mini-btn" data-shopcat="topper">👑 Макушки ёлки (7)</button>
+        <button type="button" class="tree-mini-btn" data-shopcat="magic">🚂 Магия и спутники (11)</button>
+      </div>
+
+      <div class="shop-grid" id="shop-grid"></div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 5: ✨ ИНТЕРЕСНЫЕ ФАКТЫ И УЮТНЫЕ ИНТЕРАКТИВЫ
+         ==================================================================== -->
+    <section class="tab-panel" id="tab-facts">
+      <div class="section-intro">
+        <div>
+          <h2 class="grid-title">Зимние факты и уютные интерактивы</h2>
+          <p style="font-size:14px;color:var(--text-muted);">32 удивительных факта со всего мира (+3 ✦ за каждый новый!), генератор уютного вечера, снежный шар и тёплая поддержка.</p>
+        </div>
+      </div>
+
+      <div class="lounge-grid">
+        <div>
+          <div class="lounge-card gold-border">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+              <div class="game-kicker" style="margin:0;">32 НОВОГОДНИХ ФАКТА · +3 ✦ ЗА НОВЫЙ</div>
+              <div style="font-family:var(--font-mono);font-size:11px;color:var(--emerald);" id="facts-progress">Открыто: 0 / 32</div>
+            </div>
+
+            <div class="shop-filters" id="fact-filters" style="margin-bottom:8px;">
+              <button type="button" class="tree-mini-btn active" data-fcat="all">Все</button>
+              <button type="button" class="tree-mini-btn" data-fcat="world">🌍 Традиции</button>
+              <button type="button" class="tree-mini-btn" data-fcat="winter">❄ Зима</button>
+              <button type="button" class="tree-mini-btn" data-fcat="cinema">🎬 Кино и джаз</button>
+              <button type="button" class="tree-mini-btn" data-fcat="nature">🌌 Природа</button>
+            </div>
+
+            <div class="fact-display" id="fact-display">
+              <div class="fact-badge-row">
+                <span id="fact-cat-label">ФАКТ ДНЯ</span>
+                <span id="fact-num-label">#01</span>
+              </div>
+              <h3 class="fact-title" id="fact-title">Загрузка факта…</h3>
+              <p class="fact-text" id="fact-text"></p>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;">
+              <button type="button" class="action-gold-btn" style="margin:0;" id="fact-next-btn">✦ Следующий факт (+3 ✦)</button>
+              <button type="button" class="tree-mini-btn" id="fact-random-btn">🎲 Случайный факт</button>
+            </div>
+          </div>
+
+          <div class="lounge-card">
+            <div class="game-kicker">ИНТЕРАКТИВ · ИДЕЯ НА СЕГОДНЯ</div>
+            <h3 class="game-title" style="font-size:28px;">Генератор уютного зимнего вечера</h3>
+            <p class="game-desc">Нажми кнопку — календарь соберёт идеальный рецепт уюта на двоих.</p>
+            <div class="evening-slots">
+              <div class="evening-row"><span>🎬 Что посмотреть</span><strong id="ev-movie">Нажми кнопку ниже ✦</strong></div>
+              <div class="evening-row"><span>☕ Чем согреться</span><strong id="ev-drink">—</strong></div>
+              <div class="evening-row"><span>✨ Маленький ритуал</span><strong id="ev-act">—</strong></div>
+            </div>
+            <button type="button" class="action-gold-btn" style="margin:0;width:100%;" id="ev-roll-btn">🎲 Собрать идеальный вечер</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="lounge-card">
+            <div class="game-kicker">ЭКСТРЕННАЯ ПОДДЕРЖКА ♥</div>
+            <h3 class="game-title" style="font-size:28px;">Если грустно или соскучилась</h3>
+            <p class="game-desc">Нажми в любую минуту, когда устала после пар или просто хочется немного тепла от меня.</p>
+            <div class="support-quote" id="support-quote">Я всегда рядом с тобой — нажми кнопку ниже ♥</div>
+            <button type="button" class="action-gold-btn" style="margin:0;width:100%;" id="support-btn">♥ Получить тёплое сообщение</button>
+          </div>
+
+          <div class="lounge-card gold-border">
+            <div class="game-kicker">ВСЕГДА ПОД РУКОЙ · 30 ПРЕДСКАЗАНИЙ</div>
+            <h3 class="game-title" style="font-size:28px;margin-bottom:14px;">Магический снежный шар</h3>
+            <div class="globe-wrap" style="margin-bottom:0;">
+              <div class="globe-dome" id="lounge-globe-dome"><canvas id="lounge-globe-canvas" width="238" height="238"></canvas></div>
+              <div class="globe-base">AZALIA · 2027</div>
+              <div class="globe-wish-box" id="lounge-globe-wish">Нажми на шар, чтобы получить предсказание на 2027 ✦</div>
+              <button type="button" class="action-gold-btn" id="lounge-globe-btn">❄ Потрясти шар</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TAB 6: 🏆 ПОЛКА ДОСТИЖЕНИЙ И СЕКРЕТНЫЕ ПАСХАЛКИ
+         ==================================================================== -->
+    <section class="tab-panel" id="tab-awards">
+      <div class="section-intro">
+        <div>
+          <h2 class="grid-title">Полка достижений и тайные пасхалки</h2>
+          <p style="font-size:14px;color:var(--text-muted);">За каждую медаль и найденную пасхалку автоматически начисляются щедрые бонусы токенов ✦!</p>
+        </div>
+      </div>
+
+      <div class="ach-summary-bar">
+        <div class="ach-stat-card">
+          <div class="hud-label" style="margin:0;">Зимние медали</div>
+          <div class="ach-stat-val" id="ach-count-stat">0 / 14</div>
+        </div>
+        <div class="ach-stat-card">
+          <div class="hud-label" style="margin:0;">Найдено пасхалок</div>
+          <div class="ach-stat-val" id="eggs-count-stat">0 / 6</div>
+        </div>
+        <div class="ach-stat-card">
+          <div class="hud-label" style="margin:0;">Игрушек из Магазина</div>
+          <div class="ach-stat-val" id="toys-owned-stat">0 / 55</div>
+        </div>
+      </div>
+
+      <h3 class="game-title" style="font-size:26px;margin-bottom:14px;">🏆 14 зимних достижений</h3>
+      <div class="ach-grid" id="ach-grid"></div>
+
+      <h3 class="game-title" style="font-size:26px;margin-bottom:14px;">🗝 6 скрытых пасхалок на сайте</h3>
+      <div class="eggs-grid" id="eggs-grid"></div>
+    </section>
+
+    <footer id="site-footer" title="Декабрь 2026">Сделано с любовью для Азалии · Новогодний декабрь 2026</footer>
+  </main>
+
+  <!-- ======================================================================
+       DAY EXPERIENCE MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="day-modal">
+    <div class="modal-card" id="day-modal-card">
+      <button class="modal-close" id="day-modal-close" type="button" aria-label="Закрыть">×</button>
+
+      <div class="modal-meta-pills">
+        <span class="modal-kicker" id="modal-kicker"></span>
+        <span class="effect-pill" id="modal-effect-pill"></span>
+        <span class="ornament-pill" id="modal-ornament-pill"></span>
+      </div>
+      <h2 class="modal-title" id="modal-title"></h2>
+
+      <div class="voice-card" id="voice-card">
+        <div class="voice-top">
+          <button class="voice-play-btn" id="voice-play-btn" type="button" aria-label="Слушать голосовое">▶</button>
+          <div class="voice-info">
+            <div class="voice-title" id="voice-title">Голосовое послание</div>
+            <div class="voice-wave" id="voice-wave"></div>
+          </div>
+        </div>
+        <div class="voice-meta-row">
+          <span id="voice-status">Готово</span>
+          <button class="author-btn" id="voice-test-btn" type="button">Примерить ГС</button>
+        </div>
+      </div>
+
+      <div class="carousel-shell" id="carousel-shell">
+        <div class="carousel-stage" id="carousel-stage">
+          <img id="modal-photo" src="" alt="Наш кадр" />
+          <canvas id="frost-canvas"></canvas>
+          <div class="frost-prompt hidden" id="frost-prompt">
+            <span>❄ Сотри иней пальцем</span>
+            <button class="melt-btn" id="melt-btn" type="button">Растопить</button>
+          </div>
+          <button class="polaroid-dev-btn" id="polaroid-dev-btn" type="button">✦ Проявить снимок</button>
+          <button class="carousel-nav prev hidden" id="photo-prev" type="button" aria-label="Предыдущее">‹</button>
+          <button class="carousel-nav next hidden" id="photo-next" type="button" aria-label="Следующее">›</button>
+          <div class="carousel-counter" id="photo-counter">1 / 1</div>
+        </div>
+        <div class="polaroid-caption" id="polaroid-caption"></div>
+        <div class="carousel-dots hidden" id="carousel-dots"></div>
+      </div>
+
+      <div id="module-slot"></div>
+      <p class="modal-text" id="modal-text"></p>
+
+      <div class="ticket-box" id="ticket-box">
+        <div class="ticket-top-row">
+          <span class="ticket-kicker">✦ Золотой купон</span>
+          <span class="ticket-code" id="ticket-code">GIFT-00</span>
+        </div>
+        <div class="ticket-title" id="ticket-title"></div>
+        <div class="ticket-meta" id="ticket-meta"></div>
+        <button class="ticket-btn" id="ticket-btn" type="button">Активировать купон</button>
+      </div>
+
+      <div class="note-box" id="note-box">
+        <div class="note-box-label" id="note-box-label"></div>
+        <div class="note-box-text" id="note-box-text"></div>
+      </div>
+
+      <div class="modal-footer">
+        <span id="modal-date-tag">ДЕНЬ 01 / 31</span>
+        <button class="modal-ok" id="day-modal-ok" type="button">Повесить на ёлку ★</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Coupon Wallet Modal -->
+  <div class="modal-backdrop" id="wallet-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="wallet-close" type="button" aria-label="Закрыть">×</button>
+      <div class="modal-kicker" style="margin-bottom:6px;">КОЛЛЕКЦИЯ ЗОЛОТЫХ БИЛЕТОВ</div>
+      <h2 class="modal-title">Твой кошелёк купонов</h2>
+      <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:8px;">
+        Все купоны из календаря, приз квиза, билет свидания и выигрыш Колеса фортуны хранятся здесь.
+      </p>
+      <div class="wallet-list" id="wallet-list"></div>
+    </div>
+  </div>
+
+  <!-- Author Media Inspector Modal -->
+  <div class="modal-backdrop" id="inspector-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="inspector-close" type="button" aria-label="Закрыть">×</button>
+      <div class="modal-kicker" style="margin-bottom:6px;">ПАНЕЛЬ АВТОРА · ЧЕК-ЛИСТ</div>
+      <h2 class="modal-title">Статус фото и джаза</h2>
+      <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
+        В архив уже вшиты 46 строго отобранных уникальных фото без дублей (1–2 на день) и 56 живых украшений Магазина. При желании свой джаз можно положить в <code>audio/christmas-jazz.mp3</code>.
+      </p>
+      <div id="inspector-list"></div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lb-close" type="button" aria-label="Закрыть">×</button>
+    <img id="lb-img" src="" alt="Фото" />
+  </div>
+
+  <input type="file" id="voice-file-input" accept="audio/*" hidden />
+
+  <!-- Secret Author Toolbar (5 clicks on «ДЕКАБРЬ · 2026») -->
+  <div class="author-bar" id="author-bar">
+    <span>★ Режим автора</span>
+    <button class="author-btn" id="btn-add-tokens" type="button">+500 ✦</button>
+    <button class="author-btn" id="btn-open-all-tree" type="button">Вся ёлка</button>
+    <button class="author-btn" id="btn-trigger-sleigh" type="button">🛷 Сани</button>
+    <button class="author-btn" id="btn-media-check" type="button">Статус сайта</button>
+    <button class="author-btn" id="btn-reset-demo" type="button">Сбросить</button>
+    <button class="author-btn" id="btn-exit-author" type="button">Выйти</button>
+  </div>
+
+  <!-- Golden Achievement Popup Banner -->
+  <div class="ach-banner" id="ach-banner">
+    <div class="ach-banner-ic" id="ach-banner-ic">🏆</div>
+    <div>
+      <div class="ach-banner-kicker" id="ach-banner-kicker">НОВОЕ ДОСТИЖЕНИЕ</div>
+      <div class="ach-banner-title" id="ach-banner-title">Медаль получена!</div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./jazz.js"></script>
+  <script src="./tree.js"></script>
+  <script src="./effects.js"></script>
+  <script src="./games.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

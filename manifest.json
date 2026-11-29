@@ -1,0 +1,11 @@
+{
+  "name": "Зимняя сказка для Азалии — Адвент-календарь",
+  "short_name": "Декабрь · Азалия",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#030b0d",
+  "theme_color": "#06191a",
+  "icons": [
+    { "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
